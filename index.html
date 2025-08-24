@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Automatyzacja biznesu z AI – MateuszAI</title>
+  <meta name="description" content="Dołącz do kanału MateuszAI i poznaj praktyczne automatyzacje biznesowe z wykorzystaniem sztucznej inteligencji. Zobacz wideo i zasubskrybuj." />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Automatyzacja biznesu z AI – MateuszAI" />
+  <meta property="og:description" content="Praktyczne automatyzacje, narzędzia i case studies. Sprawdź kanał na YouTube!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.youtube.com/@MateuszAI" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f19; /* ciemny granat */
+      --card:#111729; /* panel */
+      --text:#e6e9f2; /* jasny tekst */
+      --muted:#a8b0c3; /* opis */
+      --primary:#7c5cff; /* fiolet */
+      --primary-2:#5ac8fa; /* akcent */
+      --success:#10b981;
+      --shadow:0 10px 35px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+      background: radial-gradient(1200px 800px at 70% -20%, rgba(124,92,255,.25), transparent 60%),
+                  radial-gradient(900px 700px at -10% 20%, rgba(90,200,250,.18), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto}
+    .container{width:100%;max-width:1160px;margin:0 auto;padding:24px}
+
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(150%) blur(10px);
+      background:rgba(11,15,25,.6);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:grid;place-items:center;box-shadow:var(--shadow)}
+    .logo span{font-weight:800;color:white}
+    .nav a.cta{padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,var(--primary),var(--primary-2));font-weight:700;box-shadow:var(--shadow)}
+
+    .hero{padding:56px 0 12px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+    .h-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted);font-size:12px}
+    .h-title{font-size:clamp(32px,5vw,56px);line-height:1.1;margin:14px 0}
+    .h-desc{color:var(--muted);font-size:18px;margin-bottom:22px}
+
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.12);font-weight:700;transition:transform .12s ease,opacity .2s ease,box-shadow .2s ease}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-2));border:none;box-shadow:var(--shadow)}
+    .btn-outline{background:transparent}
+
+    /* Sekcja wideo */
+    .section{padding:28px 0 56px}
+    .card{background:rgba(17,23,41,.65);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .video-wrap{position:relative;aspect-ratio:16/9;width:100%;border-radius:calc(var(--radius) - 2px);overflow:hidden}
+    .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .badge{font-size:12px;color:#d9def0;background:rgba(124,92,255,.15);border:1px solid rgba(124,92,255,.3);padding:6px 10px;border-radius:999px}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+    .feature{padding:18px}
+    .feature h3{margin:0 0 6px;font-size:18px}
+    .feature p{margin:0;color:var(--muted)}
+
+    .yt-card{display:flex;flex-direction:column;gap:14px;padding:18px}
+    .yt-card .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .yt-inline{display:flex;align-items:center;gap:10px;color:var(--muted)}
+
+    footer{padding:28px 0 80px;color:var(--muted)}
+    .foot-grid{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+
+    /* Sticky CTA – mobile */
+    .sticky-cta{position:fixed;inset:auto 0 16px 0;display:none;z-index:60}
+    .sticky-cta .inner{margin:0 auto;max-width:640px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-radius:999px;padding:12px 18px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:var(--shadow)}
+
+    /* Responsywność */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 720px){
+      .grid-3{grid-template-columns:1fr}
+      .sticky-cta{display:block}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span>AI</span></div>
+        <div>
+          <strong>MateuszAI</strong>
+          <div style="font-size:12px;color:var(--muted)">Automatyzacja biznesu z AI</div>
+        </div>
+      </div>
+      <nav>
+        <a class="cta" href="https://youtu.be/hW1vHGItfz8?si=JofM5lld9fPT094p" target="_blank" rel="noopener">Zobacz wideo ▶</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-grid">
+        <div>
+          <span class="h-eyebrow">Kanał YouTube • Automatyzacje • AI w biznesie</span>
+          <h1 class="h-title">Oszczędzaj czas, skaluj wyniki.<br/>Automatyzuj z&nbsp;AI.</h1>
+          <p class="h-desc">Na kanale <strong>MateuszAI</strong> znajdziesz praktyczne tutoriale, gotowe przepisy, narzędzia i&nbsp;case studies, które realnie usprawniają sprzedaż, marketing i&nbsp;obsługę klienta.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://youtu.be/hW1vHGItfz8?si=JofM5lld9fPT094p" target="_blank" rel="noopener" aria-label="Odtwórz polecane wideo na YouTube">▶ Odtwórz polecane wideo</a>
+            <a class="btn btn-outline" href="#video" aria-label="Przewiń do osadzonego wideo">↓ Zobacz podgląd</a>
+          </div>
+          <div class="badges" aria-hidden="true">
+            <span class="badge">Zapytań w&nbsp;minutę → automaty</span>
+            <span class="badge">Integracje: CRM, e‑commerce, support</span>
+            <span class="badge">AI Agents • RPA • no‑code</span>
+          </div>
+        </div>
+        <div class="card" style="padding:18px">
+          <div class="video-wrap" id="video-hero" role="img" aria-label="Podgląd wideo z kanału MateuszAI">
+            <!-- Centralny podgląd – startowo polecane wideo z CTA -->
+            <iframe loading="lazy" src="https://www.youtube.com/embed/hW1vHGItfz8?rel=0&modestbranding=1&color=white" title="Polecane wideo – MateuszAI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <div class="yt-inline" style="margin-top:10px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 15l5.19-3L10 9v6z" fill="currentColor"/><path d="M21.58 7.19a2.75 2.75 0 00-1.94-1.95C17.83 4.7 12 4.7 12 4.7s-5.83 0-7.64.54A2.75 2.75 0 002.42 7.2 28.39 28.39 0 002 12a28.39 28.39 0 00.42 4.81 2.75 2.75 0 001.94 1.95C6.17 19.3 12 19.3 12 19.3s5.83 0 7.64-.54a2.75 2.75 0 001.94-1.95A28.39 28.39 0 0022 12a28.39 28.39 0 00-.42-4.81z" stroke="currentColor" stroke-width="1" opacity=".5"/></svg>
+            <a href="https://www.youtube.com/@MateuszAI" target="_blank" rel="noopener">Odwiedź kanał @MateuszAI</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="video" class="section container">
+      <div class="card" style="padding:18px">
+        <h2 style="margin:0 0 12px;font-size:22px">Obejrzyj na stronie</h2>
+        <p class="h-desc" style="margin-top:-4px">Poniżej osadzone wideo z kanału <a href="https://www.youtube.com/@MateuszAI" target="_blank" rel="noopener">@MateuszAI</a>. Kliknij pełny ekran, jeśli chcesz oglądać wygodniej.</p>
+        <div class="video-wrap">
+          <!-- W centralnym punkcie: osadzone wideo z kanału. Używamy tego samego polecanego wideo, aby zapewnić poprawne osadzenie. -->
+          <iframe src="https://www.youtube.com/embed/hW1vHGItfz8?rel=0&modestbranding=1&playsinline=1" title="Wideo z kanału MateuszAI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="cta-row" style="margin-top:14px">
+          <a class="btn btn-primary" href="https://youtu.be/hW1vHGItfz8?si=JofM5lld9fPT094p" target="_blank" rel="noopener">▶ Otwórz na YouTube</a>
+          <a class="btn btn-outline" href="https://www.youtube.com/@MateuszAI" target="_blank" rel="noopener">🛎️ Subskrybuj kanał</a>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card feature">
+          <h3>Automatyzacje krok‑po‑kroku</h3>
+          <p>Buduj przepływy od pomysłu do wdrożenia. Zapoznaj się z realnymi przykładami, które oszczędzają godziny pracy.</p>
+        </div>
+        <div class="card feature">
+          <h3>Narzędzia i integracje</h3>
+          <p>ChatGPT, Google Workspace, CRM, e‑commerce, webhooki, RPA i no‑code – jak to połączyć, żeby działało.</p>
+        </div>
+        <div class="card feature">
+          <h3>Case studies i KPI</h3>
+          <p>Przegląd wdrożeń, metryk i ROI. Co mierzyć, aby automatyzacje naprawdę dowoziły wyniki.</p>
+        </div>
+      </div>
+
+      <div class="card yt-card" style="margin-top:18px">
+        <div class="row">
+          <div class="yt-inline">
+            <img src="https://www.gstatic.com/youtube/img/branding/favicon/favicon_48x48.png" width="20" height="20" alt="YouTube"/>
+            <span>Chcesz więcej? Przejdź do YouTube:</span>
+          </div>
+          <a class="btn btn-primary" href="https://youtu.be/hW1vHGItfz8?si=JofM5lld9fPT094p" target="_blank" rel="noopener">▶ Obejrzyj pełny materiał</a>
+        </div>
+        <div id="yt-subscribe" class="yt-inline"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-grid">
+      <div>© <span id="year"></span> MateuszAI • Wszelkie prawa zastrzeżone</div>
+      <div class="cta-row">
+        <a class="btn btn-outline" href="https://www.youtube.com/@MateuszAI" target="_blank" rel="noopener">Kanał YouTube</a>
+        <a class="btn btn-primary" href="https://youtu.be/hW1vHGItfz8?si=JofM5lld9fPT094p" target="_blank" rel="noopener">▶ Odtwórz wideo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky CTA (mobile) -->
+  <a class="sticky-cta" href="https://youtu.be/hW1vHGItfz8?si=JofM5lld9fPT094p" target="_blank" rel="noopener" aria-label="Otwórz polecane wideo">
+    <div class="inner">▶ Otwórz polecane wideo</div>
+  </a>
+
+  <!-- YouTube Subscriptions JS (opcjonalnie – pokaże przycisk Subskrybuj, jeśli kanał jest poprawnie wykryty) -->
+  <script async src="https://apis.google.com/js/platform.js"></script>
+  <script>
+    // Ustaw rok w stopce
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Płynne przewijanie dla linków z #
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id=a.getAttribute('href').slice(1);
+        const el=document.getElementById(id);
+        if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
+      })
+    })
+
+    // Dodaj przycisk Subskrybuj (jeśli Google API go wygeneruje)
+    // Uwaga: YouTube wymaga ID kanału lub nazwy użytkownika. Poniższa konfiguracja używa nazwy użytkownika/uchwytu.
+    function renderYT(){
+      const box=document.getElementById('yt-subscribe');
+      if(!box) return;
+      box.innerHTML = '<div class="g-ytsubscribe" data-channel="MateuszAI" data-layout="default" data-theme="dark" data-count="default"></div>';
+    }
+    window.addEventListener('load', renderYT);
+  </script>
+</body>
+</html>
